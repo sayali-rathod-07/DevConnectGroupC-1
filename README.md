@@ -146,8 +146,8 @@ Required fields: `name`, `email`, `phoneNumber`, `bio`. Duplicate emails or phon
   "bio": "Backend engineer exploring Spring Boot and PostgreSQL.",
   "city": "Bengaluru",
   "yearsOfExperience": 1.5,
-  "githubUrl": "[https://github.com/aarav-kulkarni](https://github.com/aarav-kulkarni)",
-  "linkedInUrl": "[https://linkedin.com/in/aarav-kulkarni](https://linkedin.com/in/aarav-kulkarni)",
+  "githubUrl": "https://github.com/aarav-kulkarni",
+  "linkedInUrl": "https://linkedin.com/in/aarav-kulkarni",
   "skills": ["Java", "Spring Boot", "PostgreSQL"]
 }
 ```
@@ -161,7 +161,7 @@ Required fields: `projectTitle`, `projectDescription`, `ownerId`. Duplicate titl
   "projectDescription": "Developer directory and project showcase built with Spring Boot.",
   "ownerId": 1,
   "skills": ["Java", "Spring Boot", "PostgreSQL"],
-  "gitHubUrl": "[https://github.com/sayali-rathod-07/DevConnectGroupC-1](https://github.com/sayali-rathod-07/DevConnectGroupC-1)"
+  "gitHubUrl": "https://github.com/sayali-rathod-07/DevConnectGroupC-1"
 }
 ```
 
@@ -196,8 +196,8 @@ curl -i -w "\n" -X POST http://localhost:8080/api/v1/developers \
     "bio": "Backend engineer exploring Spring Boot and PostgreSQL.",
     "city": "Bengaluru",
     "yearsOfExperience": 1.5,
-    "githubUrl": "[https://github.com/aarav-kulkarni](https://github.com/aarav-kulkarni)",
-    "linkedInUrl": "[https://linkedin.com/in/aarav-kulkarni](https://linkedin.com/in/aarav-kulkarni)",
+    "githubUrl": "https://github.com/aarav-kulkarni",
+    "linkedInUrl": "https://linkedin.com/in/aarav-kulkarni",
     "skills": ["Java", "Spring Boot", "PostgreSQL"]
   }'
 
@@ -210,7 +210,7 @@ curl -i -w "\n" -X POST http://localhost:8080/api/v1/projects \
     "projectDescription": "Developer directory and project showcase built with Spring Boot.",
     "ownerId": 1,
     "skills": ["Java", "Spring Boot", "PostgreSQL"],
-    "gitHubUrl": "[https://github.com/sayali-rathod-07/DevConnectGroupC-1](https://github.com/sayali-rathod-07/DevConnectGroupC-1)"
+    "gitHubUrl": "https://github.com/sayali-rathod-07/DevConnectGroupC-1"
   }'
 
 curl -i -w "\n" http://localhost:8080/api/v1/projects/developer/1
