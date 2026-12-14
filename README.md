@@ -215,3 +215,48 @@ curl -i -w "\n" -X POST http://localhost:8080/api/v1/projects \
 
 curl -i -w "\n" http://localhost:8080/api/v1/projects/developer/1
 ```
+
+## PATCH Null Handling & Response Field Descriptions
+
+### PATCH Explicit `null` Behavior
+Both `PATCH /api/v1/developers/{id}` and `PATCH /api/v1/projects/{projectId}` treat explicit `null` values the same as omitted fields: existing values stay unchanged rather than being cleared to `null`. Blank strings on required text fields (`name`, `email`, `phoneNumber`, `bio`, `projectTitle`, `projectDescription`) are also ignored.
+
+### Developer Request / Response Fields
+- **`id`** *(server-generated)*: Unique developer ID.
+- **`name`**, **`email`**, **`phoneNumber`**, **`bio`** *(required on POST/PUT)*: Core profile fields; `email` and `phoneNumber` must be unique (`409 Conflict` on duplicate).
+- **`city`**, **`yearsOfExperience`**, **`githubUrl`**, **`linkedInUrl`** *(optional)*: Profile metadata.
+- **`skills`** *(optional list of strings)*: Mapped to `Skill` entities (case-insensitive lookup/create).
+- **`ownedProjectIds`** *(response only)*: List of owned project IDs (avoids nested project graphs).
+- **`createdAt`**, **`updatedAt`** *(server-managed)*: Timestamps set automatically.
+
+### Project Request / Response Fields
+- **`projectId`** *(server-generated)*: Unique project ID.
+- **`projectTitle`**, **`projectDescription`** *(required on POST/PUT)*: Project details; title is unique per owner, case-insensitively (`409 Conflict` on duplicate).
+- **`ownerId`** *(request only, required on POST/PUT)*: Existing developer ID (`404 Not Found` if missing).
+- **`owner`** *(response only)*: Bounded `DeveloperSummaryResponse` (`id`, `name`, `email`, `city`) instead of the full entity graph.
+- **`skills`** *(optional list of strings)*: Skills associated with the project.
+- **`gitHubUrl`** *(optional)*: Repository link (note capital `H`).
+- **`projectCreatedAt`** *(server-managed)*: Creation timestamp.
+
+## Verification Checklist & Checks Performed
+
+| Check | Request | Expected / Observed Status |
+| :--- | :--- | :--- |
+| Health check | `GET /health` | `200 OK` |
+| Create developer | `POST /api/v1/developers` | `201 Created` |
+| Duplicate developer email/phone | `POST /api/v1/developers` | `409 Conflict` |
+| Missing required developer fields | `POST /api/v1/developers` | `400 Bad Request` |
+| List / get developer / missing ID | `GET /api/v1/developers`, `/1`, `/999` | `200`, `200`, `404` |
+| Developer skill search (match / no match) | `GET /api/v1/developers/search?skill=java` / `rust` | `200 OK` (matched / `[]`) |
+| Full & partial developer update | `PUT` / `PATCH /api/v1/developers/1` | `200 OK` (untouched fields kept) |
+| Create project | `POST /api/v1/projects` | `201 Created` |
+| Duplicate project title (same owner) | `POST /api/v1/projects` | `409 Conflict` |
+| Missing owner / required project fields | `POST /api/v1/projects` | `404 Not Found` / `400 Bad Request` |
+| List / get project / missing ID | `GET /api/v1/projects`, `/1`, `/999` | `200`, `200`, `404` |
+| Project skill search (match / no match) | `GET /api/v1/projects/search?skill=spring%20boot` / `rust` | `200 OK` (matched / `[]`) |
+| Projects by developer (valid / missing) | `GET /api/v1/projects/developer/1` / `/999` | `200 OK` / `404 Not Found` |
+| Full & partial project update | `PUT` / `PATCH /api/v1/projects/1` | `200 OK` (untouched fields kept) |
+| DB persistence & restart check | `psql` query + restart + `GET` both modules | Rows persisted across restart |
+
+## Incomplete Work / Out of Scope
+All required Lab 01 Developer and Project endpoints, DTOs, services, and JPA repositories are complete. Optional items outside Lab 01 scope (Bean Validation annotations, global exception handling, authentication, pagination, and `ProjectMember` endpoints) are intentionally not included.
