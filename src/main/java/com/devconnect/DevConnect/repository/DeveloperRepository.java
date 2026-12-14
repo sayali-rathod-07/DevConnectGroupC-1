@@ -30,24 +30,28 @@ public interface DeveloperRepository extends JpaRepository<Developer,Long> {
     // This is called "Query Method Derivation".
 
     /**
-     * Derived query : SELECT * FROM developers WHERE email = ?
-     * Spring parses: findBy → WHERE, Email → email column
-     * @param email -> Email used to search for a developer
-     * @return
+- Derived query : SELECT * FROM developers WHERE email = ?
+- Spring parses: findBy → WHERE, Email → email column
+- @param email -> Email used to search for a developer
+- @return
      */
     Optional<Developer> findByEmail(String email);
 
 
     /**
-     * Derived query : SELECT * FROM developers WHERE phone_number = ?
-     * Spring parses: findBy → WHERE, Email → phone_number column
-     * @param phoneNumber -> Email used to search for a developer
-     * @return
+- Derived query : SELECT * FROM developers WHERE phone_number = ?
+- Spring parses: findBy → WHERE, Email → phone_number column
+- @param phoneNumber -> Email used to search for a developer
+- @return
      */
     Optional<Developer> findByPhoneNumber(String phoneNumber);
 
+    boolean existsByEmailIgnoreCase(String email);
 
-    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s WHERE LOWER(s) = LOWER(:skill)")
+    boolean existsByPhoneNumber(String phoneNumber);
+
+
+    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s WHERE LOWER(s.name) = LOWER(:skill)")
     List<Developer> getDeveloperBySkill(@Param("skill") String skill);
 
 
